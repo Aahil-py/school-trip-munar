@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Fearless Boys</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-container">
+    <h1>Fearless Boys Login</h1>
+    <form id="loginForm" onsubmit="return false;">
+      <input type="text" id="username" placeholder="Username" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button id="loginBtn" type="submit">Log In</button>
+      <p id="loginMsg" class="msg"></p>
+    </form>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const loginMsg = document.getElementById('loginMsg');
+
+    loginForm.addEventListener('submit', () => {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      if (username.toLowerCase() === 'fearless boys' && password.toLowerCase() === 'wonderla munar') {
+        loginMsg.style.color = 'green';
+        loginMsg.textContent = 'Login successful! Redirecting...';
+        setTimeout(() => {
+          window.location.href = 'count.html'; // Redirect to countdown page renamed to count.html
+        }, 1200);
+      } else {
+        loginMsg.style.color = 'red';
+        loginMsg.textContent = 'Invalid username or password.';
+      }
+    });
+  </script>
+</body>
+</html>
